@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Quote | Nicktech Media</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(to right, #25D366, #128C7E);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        
+        .form-section, .preview-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 550px;
+        }
+        
+        .form-container, .preview-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #075E54;
+            font-size: 1.6rem;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #25D366;
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .submit-btn i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, #1da851, #0d796e);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .whatsapp-preview {
+            background-color: #dcf8c6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .whatsapp-preview:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #dcf8c6;
+        }
+        
+        .whatsapp-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #c4e8b7;
+        }
+        
+        .whatsapp-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .whatsapp-info h3 {
+            color: #075E54;
+            margin-bottom: 5px;
+        }
+        
+        .whatsapp-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .preview-message {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            white-space: pre-line;
+        }
+        
+        .preview-footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        .instruction-box {
+            background-color: #f0f9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 4px solid #25D366;
+        }
+        
+        .instruction-box h3 {
+            color: #075E54;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instruction-box h3 i {
+            margin-right: 10px;
+        }
+        
+        .phone-note {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .phone-note i {
+            color: #ff9800;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .phone-input-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .phone-prefix {
+            flex: 0 0 100px;
+        }
+        
+        .phone-number {
+            flex: 1;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.9rem;
+            padding: 20px;
+        }
+        
+        .validation-error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .owner-info {
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+            border: 2px solid #25D366;
+        }
+        
+        .owner-info h3 {
+            color: #075E54;
+            margin-bottom: 10px;
+        }
+        
+        .owner-info .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .owner-info .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-container, .preview-container {
+                padding: 25px;
+            }
+            
+            .content-wrapper {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <h1>Nicktech Media - Get a Quote</h1>
+            <p class="subtitle">Fill out the form below and get redirected to WhatsApp with your quote request pre-filled. We'll respond as soon as possible!</p>
+        </header>
+        
+        <div class="content-wrapper">
+            <section class="form-section">
+                <div class="form-container">
+                    <h2 class="section-title">
+                        <i class="fas fa-edit"></i> Quote Request Form
+                    </h2>
+                    
+                    <form id="quoteForm">
+                        <div class="form-group">
+                            <label for="name" class="required">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                            <div class="validation-error" id="nameError">Please enter your name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <div class="phone-input-group">
+                                <select id="phonePrefix" class="phone-prefix">
+                                    <option value="+254" selected>🇰🇪 +254 (Kenya)</option>
+                                    <option value="+1">🇺🇸 +1 (USA)</option>
+                                    <option value="+44">🇬🇧 +44 (UK)</option>
+                                    <option value="+91">🇮🇳 +91 (India)</option>
+                                    <option value="+61">🇦🇺 +61 (Australia)</option>
+                                    <option value="+49">🇩🇪 +49 (Germany)</option>
+                                    <option value="+33">🇫🇷 +33 (France)</option>
+                                    <option value="+34">🇪🇸 +34 (Spain)</option>
+                                    <option value="+55">🇧🇷 +55 (Brazil)</option>
+                                    <option value="+234">🇳🇬 +234 (Nigeria)</option>
+                                    <option value="+27">🇿🇦 +27 (South Africa)</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" class="phone-number" placeholder="e.g., 712345678" required>
+                            </div>
+                            <div class="validation-error" id="phoneError">Please enter a valid phone number</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                            <div class="validation-error" id="emailError">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service" class="required">Service Needed</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Select a service</option>
+                                <option value="VIDEOGRAPHY">VIDEOGRAPHY</option>
+                                <option value="PHOTOGRAPHY">PHOTOGRAPHY</option>
+                                <option value="BRANDING">BRANDING</option>
+                                <option value="BANNER FOR EVENT">BANNER FOR EVENT</option>
+                                <option value="VIDEOGRAPHY & PHOTOGRAPHY">VIDEOGRAPHY & PHOTOGRAPHY</option>
+                                <option value="DRONE SERVICES">DRONE SERVICES</option>
+                                <option value="Consultation">Consultation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="validation-error" id="serviceError">Please select a service</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget">Budget Range</label>
+                            <select id="budget" name="budget">
+                                <option value="" selected>your budget</option>
+                                
+                                <option value="To be discussed">To be discussed</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="details" class="required">Project Details</label>
+                            <textarea id="details" name="details" placeholder="Describe your project requirements, timeline, and any specific details..." required></textarea>
+                            <div class="validation-error" id="detailsError">Please describe your project</div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">I agree to be contacted via WhatsApp regarding my quote request</label>
+                        </div>
+                        <div class="validation-error" id="termsError">You must agree to the terms</div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fab fa-whatsapp"></i> Send to Nicktech Media via WhatsApp
+                        </button>
+                    </form>
+                    
+                    <div class="owner-info">
+                        <h3><i class="fas fa-headset"></i> Contact Nicktech Media Directly</h3>
+                        <p>You can also contact us directly on WhatsApp:</p>
+                        <a href="https://wa.me/254729254942" target="_blank" class="whatsapp-link">
+                            <i class="fab fa-whatsapp"></i> Chat with Nicktech Media
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="preview-section">
+                <div class="preview-container">
+                    <h2 class="section-title">
+                        <i class="fas fa-eye"></i> WhatsApp Preview
+                    </h2>
+                    <p>This is how your message will appear on WhatsApp:</p>
+                    
+                    <div class="whatsapp-preview">
+                        <div class="whatsapp-header">
+                            <div class="whatsapp-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="whatsapp-info">
+                                <h3>Nicktech Media</h3>
+                                <p>Your message will be sent to Nicktech Media</p>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-message" id="messagePreview">
+                            Hello! I'd like to request a quote for your services.
+
+Name: [Your Name]
+Phone: [Your Phone]
+Email: [Your Email]
+Service: [Selected Service]
+Budget: [Budget Range]
+Details: [Project Details]
+
+Please get back to me with more information. Thank you!
+                        </div>
+                        
+                        <div class="preview-footer">
+                            This message will open in WhatsApp Web or the WhatsApp app
+                        </div>
+                    </div>
+                    
+                    <div class="phone-note">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <strong>Important:</strong> Your quote request will be sent directly to Nicktech Media's WhatsApp. Make sure you have WhatsApp installed on your device.
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-box">
+                        <h3><i class="fas fa-info-circle"></i> How it works</h3>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>Fill out the form with your quote request details</li>
+                            <li>Click "Send to Nicktech Media via WhatsApp"</li>
+                            <li>You'll be redirected to WhatsApp with a pre-filled message</li>
+                            <li>Review the message and send it to start the conversation</li>
+                            <li>Nicktech Media will respond to your quote request</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="instruction-box">
+                        <h3><i class="fas fa-camera"></i> Services We Offer</h3>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>VIDEOGRAPHY:</strong> Professional video production</li>
+                            <li><strong>PHOTOGRAPHY:</strong> High-quality photography services</li>
+                            <li><strong>BRANDING:</strong> Complete brand identity solutions</li>
+                            <li><strong>BANNER FOR EVENT:</strong> Custom event banners</li>
+                            <li><strong>DRONE SERVICES:</strong> Aerial photography and videography</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>© <span id="currentYear"></span> Nicktech Media WhatsApp Quote Request System. All rights reserved.</p>
+            <p>This tool does not store any of your personal data. All information is sent directly via WhatsApp.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Form elements
+            const quoteForm = document.getElementById('quoteForm');
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            const emailInput = document.getElementById('email');
+            const serviceSelect = document.getElementById('service');
+            const budgetSelect = document.getElementById('budget');
+            const detailsInput = document.getElementById('details');
+            const termsCheckbox = document.getElementById('terms');
+            const phonePrefix = document.getElementById('phonePrefix');
+            const messagePreview = document.getElementById('messagePreview');
+            
+            // YOUR WHATSAPP NUMBER - REPLACE THIS WITH YOUR ACTUAL NUMBER
+            // Format: country code + number without plus sign
+            // Example: For Kenya number +254 729 254 942, use "254729254942"
+            const whatsappNumber = "254729254942"; // ⬅️ REPLACE THIS WITH YOUR NUMBER
+            
+            // Update preview as user types
+            const formInputs = [nameInput, phoneInput, emailInput, serviceSelect, budgetSelect, detailsInput, phonePrefix];
+            
+            formInputs.forEach(input => {
+                input.addEventListener('input', updateMessagePreview);
+                input.addEventListener('change', updateMessagePreview);
+            });
+            
+            // Form submission
+            quoteForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Reset errors
+                resetErrors();
+                
+                // Validate form
+                if (validateForm()) {
+                    // Get form values
+                    const name = nameInput.value.trim();
+                    const phone = phonePrefix.value + phoneInput.value.trim().replace(/\D/g, '');
+                    const email = emailInput.value.trim();
+                    const service = serviceSelect.value;
+                    const budget = budgetSelect.value || 'To be discussed';
+                    const details = detailsInput.value.trim();
+                    
+                    // Generate WhatsApp message
+                    const whatsappMessage = `Hello Nicktech Media! I'd like to request a quote for your services.
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Service: ${service}
+Budget: ${budget}
+Project Details: ${details}
+
+Please get back to me with more information. Thank you!`;
+                    
+                    // Encode message for URL
+                    const encodedMessage = encodeURIComponent(whatsappMessage);
+                    
+                    // Create WhatsApp URL with YOUR number
+                    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                    
+                    // Open WhatsApp in a new tab
+                    window.open(whatsappURL, '_blank');
+                    
+                    // Show success message
+                    alert("Opening WhatsApp with your quote request for Nicktech Media. Please send the pre-filled message to start the conversation!");
+                    
+                    // Optional: Reset form after 2 seconds
+                    setTimeout(() => {
+                        quoteForm.reset();
+                        updateMessagePreview();
+                    }, 2000);
+                }
+            });
+            
+            // Form validation function
+            function validateForm() {
+                let isValid = true;
+                
+                // Name validation
+                if (!nameInput.value.trim()) {
+                    showError('nameError', 'Please enter your name');
+                    isValid = false;
+                }
+                
+                // Phone validation
+                const phoneValue = phoneInput.value.trim().replace(/\D/g, '');
+                if (!phoneValue || phoneValue.length < 7) {
+                    showError('phoneError', 'Please enter a valid phone number');
+                    isValid = false;
+                }
+                
+                // Email validation
+                const emailValue = emailInput.value.trim();
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailValue || !emailPattern.test(emailValue)) {
+                    showError('emailError', 'Please enter a valid email address');
+                    isValid = false;
+                }
+                
+                // Service validation
+                if (!serviceSelect.value) {
+                    showError('serviceError', 'Please select a service');
+                    isValid = false;
+                }
+                
+                // Details validation
+                if (!detailsInput.value.trim()) {
+                    showError('detailsError', 'Please describe your project');
+                    isValid = false;
+                }
+                
+                // Terms validation
+                if (!termsCheckbox.checked) {
+                    showError('termsError', 'You must agree to the terms');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            // Show error function
+            function showError(elementId, message) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+                
+                // Highlight the input field
+                const inputId = elementId.replace('Error', '');
+                const inputElement = document.getElementById(inputId);
+                if (inputElement) {
+                    inputElement.style.borderColor = '#e74c3c';
+                }
+            }
+            
+            // Reset errors function
+            function resetErrors() {
+                const errorElements = document.querySelectorAll('.validation-error');
+                errorElements.forEach(element => {
+                    element.style.display = 'none';
+                });
+                
+                // Reset border colors
+                const formInputs = document.querySelectorAll('input, select, textarea');
+                formInputs.forEach(input => {
+                    input.style.borderColor = '#ddd';
+                });
+            }
+            
+            // Update message preview function
+            function updateMessagePreview() {
+                const name = nameInput.value.trim() || '[Your Name]';
+                const phone = phoneInput.value.trim() ? phonePrefix.value + phoneInput.value.trim().replace(/\D/g, '') : '[Your Phone]';
+                const email = emailInput.value.trim() || '[Your Email]';
+                const service = serviceSelect.value || '[Selected Service]';
+                const budget = budgetSelect.value || '[Budget Range]';
+                const details = detailsInput.value.trim() || '[Project Details]';
+                
+                const previewText = `Hello Nicktech Media! I'd like to request a quote for your services.
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Service: ${service}
+Budget: ${budget}
+Project Details: ${details}
+
+Please get back to me with more information. Thank you!`;
+                
+                messagePreview.textContent = previewText;
+            }
+            
+            // Initialize the preview
+            updateMessagePreview();
+            
+            // Format phone number as user types for Kenya numbers
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                // Format Kenyan numbers as XXX XXX XXX
+                if (phonePrefix.value === '+254' && value.length <= 9) {
+                    if (value.length > 3 && value.length <= 6) {
+                        value = `${value.substring(0, 3)} ${value.substring(3)}`;
+                    } else if (value.length > 6) {
+                        value = `${value.substring(0, 3)} ${value.substring(3, 6)} ${value.substring(6, 9)}`;
+                    }
+                }
+                
+                // Format as (XXX) XXX-XXXX for US numbers
+                if (phonePrefix.value === '+1' && value.length <= 10) {
+                    if (value.length > 3 && value.length <= 6) {
+                        value = `(${value.substring(0, 3)}) ${value.substring(3)}`;
+                    } else if (value.length > 6) {
+                        value = `(${value.substring(0, 3)}) ${value.substring(3, 6)}-${value.substring(6, 10)}`;
+                    }
+                }
+                
+                e.target.value = value;
+            });
+            
+            // Update the direct WhatsApp link with your number
+            const directWhatsappLink = document.querySelector('.owner-info .whatsapp-link');
+            if (directWhatsappLink) {
+                directWhatsappLink.href = `https://wa.me/${whatsappNumber}`;
+            }
+        });
+    </script>
+</body>
+</html>
